@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Surpresa ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family: Arial, sans-serif;
+text-align:center;
+background:#ffd9e6;
+color:#b3003c;
+overflow-x:hidden;
+}
+
+h1{
+margin-top:40px;
+}
+
+#login{
+margin-top:200px;
+}
+
+input{
+padding:10px;
+border-radius:10px;
+border:none;
+}
+
+button{
+padding:10px 20px;
+border-radius:10px;
+border:none;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+font-size:16px;
+}
+
+#conteudo{
+display:none;
+padding:20px;
+}
+
+.fotos img{
+width:220px;
+margin:10px;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.teamo{
+font-size:70px;
+color:red;
+display:none;
+margin:30px;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+.coracao{
+position:fixed;
+top:-10px;
+font-size:20px;
+animation:cair 5s linear infinite;
+}
+
+@keyframes cair{
+to{
+transform:translateY(100vh);
+}
+}
+
+.carta{
+display:none;
+margin:40px;
+padding:20px;
+background:white;
+border-radius:15px;
+max-width:600px;
+margin-left:auto;
+margin-right:auto;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.final{
+margin-top:60px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="login">
+
+<h2>Área secreta ❤️</h2>
+
+<input type="password" id="senha" placeholder="Digite a senha">
+<button onclick="entrar()">Entrar</button>
+
+</div>
+
+
+<div id="conteudo">
+
+<h1>Oi meu amor ❤️</h1>
+
+<p>
+Se você está vendo isso<br>
+é porque essa surpresa foi feita<br>
+para a pessoa mais especial da minha vida.<br><br>
+
+Feliz 3 meses com você.
+</p>
+
+<br>
+
+<button onclick="mostrarTeAmo()">Clique aqui</button>
+
+<div class="teamo" id="teamo">
+TE AMO ❤️
+</div>
+
+<br>
+
+<h2>Nossos momentos 📸</h2>
+
+<div class="fotos">
+
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+<img src="foto4.jpg">
+<img src="foto5.jpg">
+<img src="foto6.jpg">
+<img src="foto7.jpg">
+
+</div>
+
+<br>
+
+<h2>Estamos juntos há:</h2>
+
+<p id="contador"></p>
+
+<br>
+
+<button onclick="abrirCarta()">Abra a carta 💌</button>
+
+<div class="carta" id="carta">
+
+<p>
+
+Feliz 3 meses, meu amor ❤️
+<br><br>
+
+3 meses que mudaram a minha vida, 3 meses sorrindo mais, 3 meses amando você todos os dias.
+<br><br>
+
+Eu te admiro muito mais do que você imagina. No seu jeito de resolver as coisas, na sua dedicação, na forma como você cuida da gente. Como é dedicado aos seus objetivos.
+<br><br>
+
+Você foi um presente de Deus na minha vida. Você é a minha pessoa favorita, e o meu lugar favorito.
+<br><br>
+
+E é tão bom saber que ainda temos muita coisa pra construir junto, muito sonho pra tirar do papel e muita história pra viver lado a lado.
+<br><br>
+
+Eu gosto de viver a vida com você. Das coisas simples, da rotina, das conversas, dos planos... de tudo. Obrigada pelos momentos, pela paz, pelos sorrisos, pelo cuidado ❤️
+<br><br>
+
+Tô aqui por você, torcendo, acreditando e caminhando junto.
+Eu te amo mais do que possa imaginar ❤️
+
+</p>
+
+</div>
+
+
+<div class="final">
+
+<p>
+
+Obrigada por existir<br>
+e por fazer esses 3 meses<br>
+serem tão especiais.<br><br>
+
+Com amor,<br>
+Aleksandra ❤️
+
+</p>
+
+</div>
+
+</div>
+
+
+<script>
+
+function entrar(){
+
+var senha = document.getElementById("senha").value;
+
+if(senha=="10122025"){
+
+document.getElementById("login").style.display="none";
+document.getElementById("conteudo").style.display="block";
+
+criarCoracoes();
+
+}else{
+
+alert("Senha incorreta ❤️");
+
+}
+
+}
+
+function mostrarTeAmo(){
+
+document.getElementById("teamo").style.display="block";
+
+}
+
+function abrirCarta(){
+
+var carta = document.getElementById("carta");
+
+if(carta.style.display=="none"){
+
+carta.style.display="block";
+
+}else{
+
+carta.style.display="none";
+
+}
+
+}
+
+function criarCoracoes(){
+
+setInterval(function(){
+
+var coracao=document.createElement("div");
+
+coracao.classList.add("coracao");
+
+coracao.innerHTML="❤️";
+
+coracao.style.left=Math.random()*100+"vw";
+
+coracao.style.fontSize=(Math.random()*20+10)+"px";
+
+document.body.appendChild(coracao);
+
+setTimeout(()=>{coracao.remove();},5000);
+
+},300);
+
+}
+
+function contador(){
+
+var inicio=new Date("2025-12-10");
+
+var hoje=new Date();
+
+var diff=hoje-inicio;
+
+var dias=Math.floor(diff/(1000*60*60*24));
+
+document.getElementById("contador").innerHTML=dias+" dias ❤️";
+
+}
+
+contador();
+
+</script>
+
+</body>
+</html>
